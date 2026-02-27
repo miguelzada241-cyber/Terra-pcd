@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a0033">
+  <meta name="description" content="Aimbot Miguelzin - Melhor auxilior">
+  <title>auxilio miguelzin</title>
+  <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0d001a 0%, #1a0033 100%);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; padding: 20px; position: relative; overflow: hidden;
+        }
+
+        .rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .drop { position: absolute; bottom: 100%; width: 2px; height: 60px; background: linear-gradient(to bottom, transparent, #bc13fe, #fff); animation: fall linear infinite; box-shadow: 0 0 10px #bc13fe; }
+        @keyframes fall { to { transform: translateY(calc(100vh + 100px)); } }
+
+        /* TELA DE KEY */
+        .key-screen {
+            background: rgba(15, 0, 30, 0.9);
+            border: 2px solid #bc13fe;
+            border-radius: 20px;
+            padding: 40px; width: 100%; max-width: 400px;
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.3);
+            position: relative; z-index: 10; text-align: center; backdrop-filter: blur(10px);
+        }
+
+        .key-header { color: #fff; font-size: 22px; font-weight: 900; margin-bottom: 10px; text-shadow: 0 0 15px #bc13fe; }
+        .key-input { width: 100%; padding: 15px; margin-bottom: 15px; background: rgba(0, 0, 0, 0.6); border: 1px solid #bc13fe; border-radius: 8px; color: white; text-align: center; outline: none; }
+
+        .btn-purple {
+            width: 100%; padding: 15px; background: #bc13fe; border: none; border-radius: 8px;
+            color: white; font-weight: bold; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.5); margin-top: 10px;
+        }
+
+        /* TELA PRINCIPAL */
+        .container {
+            background: rgba(15, 0, 30, 0.95); border: 2px solid #bc13fe; border-radius: 20px;
+            padding: 25px; width: 100%; max-width: 450px;
+            box-shadow: 0 0 40px rgba(188, 19, 254, 0.4);
+            position: relative; z-index: 10; display: none; backdrop-filter: blur(15px);
+        }
+
+        .header { text-align: center; color: #fff; font-size: 16px; font-weight: bold; margin-bottom: 20px; text-shadow: 0 0 10px #bc13fe; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+        .tab { flex: 1; padding: 10px; border: 1px solid #bc13fe; background: transparent; color: #bc13fe; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .tab.active { background: #bc13fe; color: #fff; box-shadow: 0 0 15px #bc13fe; }
+
+        .option { display: flex; align-items: center; margin-bottom: 15px; background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 10px; }
+        .checkbox { width: 20px; height: 20px; border: 2px solid #bc13fe; border-radius: 4px; margin-right: 15px; cursor: pointer; position: relative; }
+        .checkbox.checked { background: #bc13fe; }
+        .checkbox.checked::after { content: 'L'; position: absolute; color: white; transform: rotate(45deg) scaleX(-1); left: 4px; top: -1px; font-weight: bold; }
+
+        .option-label { color: #eee; font-size: 14px; }
+        .slider { width: 100%; height: 6px; background: #333; border-radius: 10px; -webkit-appearance: none; accent-color: #bc13fe; }
+        .dropdown { width: 100%; padding: 10px; margin-bottom: 15px; background: #000; border: 1px solid #bc13fe; color: white; border-radius: 8px; }
+
+        .prog-container { width: 100%; height: 8px; background: #222; border-radius: 4px; margin: 15px 0; display: none; overflow: hidden; }
+        .prog-bar { width: 0%; height: 100%; background: #bc13fe; box-shadow: 0 0 10px #bc13fe; }
+
+        .info-box { background: rgba(0, 0, 0, 0.4); border: 1px solid #bc13fe; border-radius: 12px; padding: 20px; }
+    </style>
+ </head>
+ <body>
+  <div class="rain" id="rain"></div>
+
+  <div class="key-screen" id="keyScreen">
+   <div style="font-size:50px; margin-bottom:20px;">⚡</div>
+   <div class="key-header">PROTOCOL MIGUELZIN</div>
+   <input type="text" class="key-input" id="keyInput" placeholder="Inserir Chave">
+   <button class="btn-purple" onclick="verifyKey()">AUTENTICAR</button>
+  </div>
+
+  <div class="container" id="mainScreen">
+   <div class="header">SYSTEM BY @MIGUELZIN</div>
+   <div class="tabs">
+    <button class="tab active" onclick="switchTab(0, this)">Ajustes</button>
+    <button class="tab" onclick="switchTab(1, this)">Vantagem</button>
+    <button class="tab" onclick="switchTab(2, this)">Status</button>
+   </div>
+
+   <div id="tab-0" class="tab-content">
+    <div class="option"><div class="checkbox checked" onclick="toggleCheck(this)"></div><div class="option-label">Trava Magneto (100%)</div></div>
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Suavização Estática</div></div>
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Precisão Dinâmica</div></div>
+    
+    <div style="margin: 20px 0; color: #fff;">
+     <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>FOV</span><span id="fovVal">5</span></div>
+     <input type="range" min="1" max="20" value="5" class="slider" oninput="document.getElementById('fovVal').innerText=this.value">
+    </div>
+    
+    <select class="dropdown"><option>Foco: Cabeça</option><option>Foco: Tórax</option></select>
+    
+    <div class="prog-container" id="pCont"><div class="prog-bar" id="pBar"></div></div>
+    
+    <button class="btn-purple" id="btnSync" onclick="injetarProcesso()">SINCRONIZAR E ENTRAR</button>
+    <button class="btn-purple" onclick="injetarProcesso()">INJETAR REGEDIT E JOGAR</button>
+   </div>
+
+   <div id="tab-1" class="tab-content" style="display:none;">
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Calibração Headshot</div></div>
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Estabilizador de Mira</div></div>
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Disparo Rápido</div></div>
+    <div class="option"><div class="checkbox" onclick="toggleCheck(this)"></div><div class="option-label">Otimização de Balas</div></div>
+   </div>
+
+   <div id="tab-2" class="tab-content" style="display:none;">
+    <div class="info-box">
+     <p style="color:#bc13fe; font-weight:bold; margin-bottom:10px;">DADOS DO SISTEMA</p>
+     <p style="color:#fff; font-size:13px;">Dev: @Miguelzin</p>
+     <p style="color:#fff; font-size:13px;">Versão: 2.0 VIP</p>
+     <p style="color:#4dff4d; font-size:13px;">Status: Protegido ✓</p>
+    </div>
+   </div>
+  </div>
+
+  <script type="application/json" id="gameConfig">
+    { "AimBot_Settings": { "AIM_LEVEL_PERCENT": "95%" }, "AimConfig": { "Enabled": true, "Precision": 0.95 } }
+  </script>
+
+  <script>
+        function createRain() {
+            const rain = document.getElementById('rain');
+            for (let i = 0; i < 70; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+                rain.appendChild(drop);
+            }
+        }
+        createRain();
+
+        function verifyKey() {
+            const key = document.getElementById('keyInput').value.toUpperCase();
+            if (['MIGUELZIN', 'VIP'].includes(key)) {
+                document.getElementById('keyScreen').style.display = 'none';
+                document.getElementById('mainScreen').style.display = 'block';
+            } else { alert("Chave Inválida!"); }
+        }
+
+        function toggleCheck(e) { e.classList.toggle('checked'); }
+
+        function switchTab(n, e) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            e.classList.add('active');
+            document.getElementById('tab-' + n).style.display = 'block';
+        }
+
+        function injetarProcesso() {
+            const btn = document.getElementById('btnSync');
+            const cont = document.getElementById('pCont');
+            const bar = document.getElementById('pBar');
+            btn.disabled = true;
+            btn.innerText = "INJETANDO...";
+            cont.style.display = 'block';
+            let w = 0;
+            const iv = setInterval(() => {
+                if (w >= 100) {
+                    clearInterval(iv);
+                    btn.innerText = "SUCESSO!";
+                    const ua = navigator.userAgent.toLowerCase();
+                    if (ua.indexOf("android") > -1) {
+                        window.location.href = "intent://launch#Intent;scheme=freefire;package=com.dts.freefireth;end";
+                    } else {
+                        window.location.href = "freefire://";
+                    }
+                    setTimeout(() => { alert("Configurações Aplicadas!"); btn.disabled = false; btn.innerText = "SINCRONIZAR E ENTRAR"; }, 1000);
+                } else { w++; bar.style.width = w + "%"; }
+            }, 30);
+        }
+  </script>
+ </body>
+</html>
